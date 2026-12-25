@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SilentHEX — TikTok LIVE Hədiyyə Printeri</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(ellipse at 70% 0,#3a2412,#0d0a08 60%) fixed,#0d0a08;color:#f4ecdc;font:16px/1.6 "Segoe UI",system-ui,sans-serif}
+main{max-width:1000px;margin:auto;padding:28px 20px;display:grid;grid-template-columns:1fr 360px;gap:48px;align-items:start}
+.logo{font-weight:900;font-size:clamp(40px,7vw,68px);letter-spacing:2px;line-height:1.1}
+.logo span{color:#ffd23f;text-shadow:0 0 24px rgba(255,210,63,.45)}
+h2{font-size:20px;margin:30px 0 10px;color:#ffd23f}
+p.lead{color:#cbbd9f;margin-top:10px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+a.btn,button{font:700 15px "Segoe UI",system-ui,sans-serif;padding:12px 18px;border-radius:10px;border:1px solid #8d7426;background:transparent;color:#f4ecdc;text-decoration:none;cursor:pointer}
+.main{background:#ffd23f!important;color:#111!important;border-color:#ffd23f!important}
+code{display:block;margin-top:12px;padding:10px 12px;border-radius:8px;background:#000a;color:#9ff5cf;word-break:break-all}
+ol{padding-left:22px}
+.phone{width:100%;aspect-ratio:9/16;border:8px solid #1c1a18;border-radius:28px;overflow:hidden;box-shadow:0 30px 60px #000c;background:#000}
+.phone iframe{width:100%;height:100%;border:0}
+footer{text-align:center;color:#8a7d66;padding:20px;font-size:13px}
+@media(max-width:800px){main{grid-template-columns:1fr}.phone{max-width:360px;margin:auto}}
+</style>
+</head>
+<body>
+<main>
+  <section>
+    <h1 class="logo">Silent<span>HEX</span></h1>
+    <p class="lead">TikTok LIVE üçün hədiyyə printeri. Göndərilən hədiyyələr efirdə canlı çap olunur.</p>
+    <div class="row">
+      <a class="btn main" href="printer.html" target="_blank">Printeri aç</a>
+      <a class="btn" href="printer.html?test=1" target="_blank">Test rejimi</a>
+      <button id="copy">Linki kopyala</button>
+    </div>
+    <code id="url">printer.html</code>
+
+    <h2>Necə qoşmalı</h2>
+    <ol>
+      <li>TikFinity Desktop proqramını açın və TikTok adınızla qoşulun.</li>
+      <li>TikTok LIVE Studio-da <b>Add source → Link</b> seçin.</li>
+      <li>Kopyaladığınız linki yapışdırın, ölçü: 1080×1920.</li>
+      <li>Hədiyyə gəlmirsə, printeri Chrome-da açıb <b>Window capture</b> istifadə edin.</li>
+    </ol>
+
+    <h2>Test</h2>
+    <p>Test rejimindəki düymələri basın və ya klaviaturada <b>T</b> basın.</p>
+  </section>
+  <div class="phone"><iframe src="printer.html?test=1&sound=0" title="Printer önizləməsi"></iframe></div>
+</main>
+<footer>© SilentHEX</footer>
+<script>
+const link = new URL("printer.html", location.href).href;
+document.getElementById("url").textContent = link;
+document.getElementById("copy").onclick = async e => {
+  try{ await navigator.clipboard.writeText(link); e.target.textContent = "Kopyalandı ✓"; }
+  catch(err){ e.target.textContent = "Linki aşağıdan əl ilə kopyalayın"; }
+};
+</script>
+</body>
+</html>
